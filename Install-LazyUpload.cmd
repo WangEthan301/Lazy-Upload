@@ -218,11 +218,16 @@ function Write-LazyUpload([string]$Message, [string]$Color = 'Cyan') {
 function Invoke-LazyUploadRetry([string]$RealPros, [object[]]$UploadArgs) {
     $global:LazyUploadOk = $false
     $attempt = 0
+    # True only while pros.exe runs. Ctrl+C then reaches pros too, and it
+    # prints a Python traceback, so the finally block explains it.
+    $prosRunning = $false
     try {
         while ($true) {
             $attempt++
             if ($attempt -gt 1) { Write-LazyUpload "Upload attempt $attempt..." }
+            $prosRunning = $true
             & $RealPros upload @UploadArgs
+            $prosRunning = $false
             if ($LASTEXITCODE -eq 0) {
                 $global:LazyUploadOk = $true
                 if ($attempt -eq 1) {
@@ -238,13 +243,16 @@ function Invoke-LazyUploadRetry([string]$RealPros, [object[]]$UploadArgs) {
                 Write-LazyUpload 'Upload failed - retrying now. (Ctrl+C to stop)' 'Yellow'
             } else {
                 # A retry that also failed waits 2 seconds.
-                Write-LazyUpload "Upload failed again (attempt $attempt) - retrying in 2s. Check the cable. (Ctrl+C to stop)" 'Yellow'
+                Write-LazyUpload "Upload failed again (attempt $attempt) - retrying in 2s. (Ctrl+C to stop)" 'Yellow'
                 Start-Sleep -Seconds 2
             }
         }
     } finally {
         if (-not $global:LazyUploadOk) {
             Write-LazyUpload "Stopped after $attempt attempt(s). Nothing was uploaded." 'Red'
+            if ($prosRunning) {
+                Write-LazyUpload "Don't worry: the Python error above is just pros reacting to Ctrl+C. Nothing is broken." 'Magenta'
+            }
         }
     }
 }

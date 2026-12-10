@@ -9,7 +9,7 @@ Your V5 cable wiggled and the upload failed? With Lazy Upload, it just tries aga
 
 - When an upload fails, it retries right away. If that retry also fails, it waits 2 s before each further try, and keeps going until the upload works.
 - `pros mu` builds first. **If the build fails, nothing gets uploaded.** Fix the error and run it again.
-- **Ctrl+C** stops it.
+- **Ctrl+C** stops it. If pros was in the middle of an attempt, pros prints a long Python error first. That's normal and harmless.
 - To turn it off in one terminal: `$env:LAZY_UPLOAD_OFF = 1`. To remove it: double-click `Uninstall-LazyUpload.cmd`.
 - It only works in **PowerShell** terminals, which is the VS Code default on Windows. A cmd.exe terminal won't use it.
 
