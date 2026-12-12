@@ -3,7 +3,7 @@
 Your cable wiggled and the upload failed? With Lazy Upload, it just tries again.
 
 ## For teammates
-1. Double-click **`Install-LazyUpload.cmd`**. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
+1. Download, then Double-click **`Install-LazyUpload.cmd`**. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
 2. Close and reopen your PROS terminal.
 3. Type `pros u` or `pros mu` like always.
 
